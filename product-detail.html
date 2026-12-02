@@ -196,7 +196,8 @@
             70% { box-shadow: 0 0 0 14px rgba(255,127,0,0); }
             100% { box-shadow: 0 0 0 0 rgba(255,127,0,0); }
         }
-        .float-order-now { animation: pulse-order 2.4s infinite; }
+        @keyframes blink-order { 0%,100% { opacity: 1; background-color: #ff7f00; } 50% { opacity: 0.45; background-color: #e60000; } }
+        .float-order-now { animation: pulse-order 2.4s infinite, blink-order 1s infinite; }
         @media (max-width: 600px) {
             .float-order-now { bottom: 16px; left: 16px; padding: 12px 18px; font-size: 13px; }
         }
@@ -204,7 +205,7 @@
 </head>
 <body>
 
-    <div class="top-bar">WELCOME TO THE TECHNOTANKS STORE!</div>
+    <div class="top-bar"><a href="product-detail.html#tank4" style="color:white;text-decoration:none;display:block;">★ WATER TANK – REGULAR: 1,000 L – 24,000 L • FROM KSh 6,500 • ORDER NOW ★</a></div>
 
     <header>
         <div class="container header-content">
@@ -437,7 +438,7 @@
     };
 
     // Array of tank keys in order
-    const tankKeys = ['tank1', 'tank2', 'tank3', 'tank4', 'tank5', 'tank6'];
+    const tankKeys = ['tank4', 'tank5', 'tank6', 'tank1', 'tank2', 'tank3'];
 
     function loadTank(hash) {
         if (tankData[hash]) {
@@ -477,7 +478,7 @@
         const capacity = select.options[select.selectedIndex].value;
         const priceStr = select.options[select.selectedIndex].getAttribute('data-price');
         const priceNum = parsePrice(priceStr);
-        const currentHash = window.location.hash.substring(1) || 'tank1';
+        const currentHash = window.location.hash.substring(1) || 'tank4';
         return { id: currentHash, name: productName, capacity: capacity, priceNum: priceNum };
     }
 
@@ -500,7 +501,7 @@
         loadTank(currentHash);
     } else {
         // Default to tank1 if nothing is in the URL
-        loadTank('tank1');
+        loadTank('tank4');
     }
 
     // MAKE THE ARROWS WORK

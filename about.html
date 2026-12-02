@@ -367,7 +367,8 @@
             70% { box-shadow: 0 0 0 14px rgba(255,127,0,0); }
             100% { box-shadow: 0 0 0 0 rgba(255,127,0,0); }
         }
-        .float-order-now { animation: pulse-order 2.4s infinite; }
+        @keyframes blink-order { 0%,100% { opacity: 1; background-color: #ff7f00; } 50% { opacity: 0.45; background-color: #e60000; } }
+        .float-order-now { animation: pulse-order 2.4s infinite, blink-order 1s infinite; }
         @media (max-width: 600px) {
             .float-order-now { bottom: 16px; left: 16px; padding: 12px 18px; font-size: 13px; }
         }
@@ -376,7 +377,7 @@
 
 <body>
 
-    <div class="top-bar">WELCOME TO THE TECHNOTANKS STORE!</div>
+    <div class="top-bar"><a href="product-detail.html#tank4" style="color:white;text-decoration:none;display:block;">★ WATER TANK – REGULAR: 1,000 L – 24,000 L • FROM KSh 6,500 • ORDER NOW ★</a></div>
 
     <header>
         <div class="container header-content">
@@ -706,7 +707,7 @@
 
 
     <!-- Floating Order Now Button -->
-    <a href="product-detail.html" class="float-order-now" aria-label="Order Now">
+    <a href="product-detail.html#tank4" class="float-order-now" aria-label="Order Now">
         🛒 Order Now
     </a>
 
